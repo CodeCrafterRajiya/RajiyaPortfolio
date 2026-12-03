@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Abstract spectrum and waveform illustration for the SDR Decode application">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060b18" />
+      <stop offset="0.5" stop-color="#081225" />
+      <stop offset="1" stop-color="#0a1730" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientTransform="translate(660 100) rotate(135) scale(360 300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientTransform="translate(130 470) rotate(-45) scale(340 280)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a78bfa" />
+      <stop offset="0.55" stop-color="#818cf8" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="bars" x1="0" y1="380" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6" stop-opacity="0.2" />
+      <stop offset="0.45" stop-color="#818cf8" stop-opacity="0.8" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="wave" x1="100" y1="0" x2="708" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a78bfa" />
+      <stop offset="0.5" stop-color="#67e8f9" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity="0.05" />
+    </pattern>
+    <filter id="lineGlow" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#bg)" />
+  <rect width="800" height="520" fill="url(#grid)" />
+  <rect width="800" height="520" fill="url(#glowA)" />
+  <rect width="800" height="520" fill="url(#glowB)" />
+
+  <g>
+    <rect x="64" y="84" width="672" height="356" rx="18" fill="#0b1327" stroke="#94a3b8" stroke-opacity="0.16" />
+    <text x="92" y="118" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="2">SDR DECODE</text>
+    <rect x="650" y="98" width="56" height="22" rx="11" fill="#34d399" fill-opacity="0.1" stroke="#34d399" stroke-opacity="0.24" />
+    <circle cx="664" cy="109" r="3" fill="#34d399" />
+    <text x="673" y="113" fill="#6ee7b7" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="1">LIVE</text>
+    <path d="M64 132h672" stroke="#94a3b8" stroke-opacity="0.1" />
+  </g>
+
+  <g stroke="#94a3b8" stroke-opacity="0.08">
+    <path d="M92 190h616M92 230h616M92 270h616M92 310h616M92 350h616" />
+    <path d="M160 160v230M240 160v230M320 160v230M400 160v230M480 160v230M560 160v230M640 160v230M700 160v230" />
+  </g>
+
+  <path
+    d="M100 380V330M116 380V310M132 380V340M148 380V280M164 380V300M180 380V250M196 380V270M212 380V220M228 380V240M244 380V190M260 380V230M276 380V180M292 380V210M308 380V160M324 380V200M340 380V150M356 380V190M372 380V140M388 380V170M404 380V130M420 380V160M436 380V120M452 380V150M468 380V110M484 380V140M500 380V120M516 380V155M532 380V130M548 380V165M564 380V145M580 380V185M596 380V160M612 380V200M628 380V175M644 380V215M660 380V195M676 380V235M692 380V215M708 380V250"
+    fill="none"
+    stroke="url(#bars)"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M420 380V160M436 380V120M452 380V150M468 380V110M484 380V140M500 380V120"
+    fill="none"
+    stroke="#67e8f9"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-opacity="0.28"
+  />
+
+  <path
+    d="M100 300C130 250 150 330 180 280S230 230 260 290S310 330 340 260S390 210 420 280S470 330 500 250S550 220 580 290S630 330 660 260S700 240 708 270"
+    fill="none"
+    stroke="url(#wave)"
+    stroke-width="7"
+    stroke-opacity="0.18"
+    stroke-linecap="round"
+    filter="url(#lineGlow)"
+  />
+  <path
+    d="M100 300C130 250 150 330 180 280S230 230 260 290S310 330 340 260S390 210 420 280S470 330 500 250S550 220 580 290S630 330 660 260S700 240 708 270"
+    fill="none"
+    stroke="url(#wave)"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-opacity="0.9"
+  />
+
+  <g fill="none" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round">
+    <path d="M420 164v-14h14" />
+    <path d="M486 150h14v14" />
+    <path d="M420 356v14h14" />
+    <path d="M500 370h14v-14" />
+    <path d="M420 150v220M500 150v220" stroke-dasharray="3 8" stroke-opacity="0.22" />
+  </g>
+  <text x="460" y="142" text-anchor="middle" fill="#67e8f9" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="2">DECODE</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="548" y="154" width="160" height="104" rx="12" fill="#0b1327" fill-opacity="0.94" stroke="#94a3b8" stroke-opacity="0.18" />
+    <circle cx="566" cy="174" r="3" fill="#34d399" />
+    <text x="576" y="178" fill="#cbd5e1" font-size="8" font-weight="600" letter-spacing="1">SIGNAL LOCK</text>
+    <text x="566" y="200" fill="#64748b" font-size="7">FREQUENCY</text>
+    <text x="692" y="200" text-anchor="end" fill="#e2e8f0" font-size="8" font-weight="600">462.8 MHz</text>
+    <text x="566" y="218" fill="#64748b" font-size="7">GAIN</text>
+    <text x="692" y="218" text-anchor="end" fill="#e2e8f0" font-size="8" font-weight="600">-12 dB</text>
+    <text x="566" y="236" fill="#64748b" font-size="7">STATUS</text>
+    <rect x="640" y="228" width="52" height="14" rx="7" fill="#34d399" fill-opacity="0.12" />
+    <text x="666" y="238" text-anchor="middle" fill="#6ee7b7" font-size="7" font-weight="700">DECODED</text>
+  </g>
+
+  <g fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="8">
+    <text x="100" y="404">88</text>
+    <text x="300" y="404">96</text>
+    <text x="500" y="404">104</text>
+    <text x="700" y="404" text-anchor="end">112</text>
+    <text x="92" y="426" fill="#475569">FFT 2048 · 20 MHz span</text>
+    <text x="708" y="426" text-anchor="end" fill="#475569">MHz</text>
+  </g>
+  <g stroke="#94a3b8" stroke-opacity="0.18">
+    <path d="M100 388v6M300 388v6M500 388v6M700 388v6" />
+  </g>
+
+  <circle cx="700" cy="120" r="70" fill="#8b5cf6" fill-opacity="0.07" filter="url(#lineGlow)" />
+  <circle cx="120" cy="440" r="70" fill="#22d3ee" fill-opacity="0.05" filter="url(#lineGlow)" />
+</svg>
