@@ -25,14 +25,16 @@ const linkDefinitions = {
 
 export default function SocialLinks({
   links = ['github', 'linkedin', 'email'],
-  className = '',
   size = 18,
+  className = '',
 }) {
   return (
     <div className={`social-links ${className}`.trim()}>
       {links.map((key) => {
-        const { label, href, Icon, external } = linkDefinitions[key] || {}
-        if (!Icon || !href) return null
+        const definition = linkDefinitions[key]
+        if (!definition?.href) return null
+
+        const { label, href, Icon, external } = definition
 
         return (
           <a

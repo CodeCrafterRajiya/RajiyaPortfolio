@@ -1,36 +1,35 @@
+import { assetUrl } from './assets.js'
+
 export const projects = [
   {
     id: 'intstack',
     name: 'Intstack',
-    status: 'Completed',
-    confidential: true,
+    subtitle: 'Telecom record processing',
+    category: 'Web application',
     description:
-      'A web-based media intelligence platform with AI-driven modules for deepfake detection, visual matching, and structured video and audio analysis. Built with ASP.NET Core MVC, PostgreSQL, ADO.NET, and Syncfusion.',
-    image: '/images/project-intstack.svg',
-    imageAlt: 'Anonymized dashboard mockup for the confidential Intstack media intelligence platform',
+      'An ASP.NET Core MVC web application that ingests and processes telecom CDR, IPDR and ISD log files. It parses records, extracts key metrics and saves structured details to PostgreSQL through RESTful APIs and ADO.NET, with an interactive Syncfusion UI.',
     technologies: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'AJAX',
       'ASP.NET Core MVC',
+      'C#',
       'PostgreSQL',
       'ADO.NET',
+      'REST APIs',
+      'JavaScript',
+      'AJAX',
       'Syncfusion',
-      'FastAPI',
     ],
-    github: '', // TODO: add the repository URL
-    live: '', // TODO: add the live demo URL
+    image: assetUrl('images/project-intstack.svg'),
+    imageAlt:
+      'Abstract dashboard illustration for the Intstack telecom record platform',
+    confidential: true,
   },
   {
     id: 'intstack-wpf',
     name: 'Intstack WPF',
-    status: 'Completed',
-    confidential: true,
+    subtitle: 'Desktop record analysis',
+    category: 'Desktop application',
     description:
-      'A Windows desktop media intelligence application built with C#, WPF, PostgreSQL, ADO.NET, and Syncfusion, with deepfake detection, visual matching, and visual analysis workflows.',
-    image: '/images/project-intstack-wpf.svg',
-    imageAlt: 'Illustrative preview of the confidential Intstack WPF desktop application',
+      'A Windows desktop application built with WPF and C# to process and analyse CDR, IPDR and ISD data files. It automates file reading and parsing workflows, storing structured records in PostgreSQL via ADO.NET with a Syncfusion-powered UI.',
     technologies: [
       'C#',
       'WPF',
@@ -38,39 +37,50 @@ export const projects = [
       'PostgreSQL',
       'ADO.NET',
       'Syncfusion',
-      'FastAPI',
     ],
-    github: '', // TODO: add the repository URL
-    live: '', // TODO: add the live demo URL
+    image: assetUrl('images/project-intstack-wpf.svg'),
+    imageAlt:
+      'Abstract desktop window illustration for the Intstack WPF application',
+    confidential: true,
   },
   {
-    id: 'fir-download-automation',
-    name: 'FIR Download Automation',
-    status: 'Completed',
+    id: 'osint',
+    name: 'OSINT',
+    subtitle: 'Multi-format file intelligence',
+    category: 'Web application',
     description:
-      'Automated browser scripts for the CBI FIR portal that navigate the site, trigger report generation, and manage bulk FIR file downloads seamlessly.',
-    image: '/images/project-fir-automation.svg',
-    imageAlt: 'FIR Download Automation project preview',
-    technologies: ['C#', 'Selenium', 'PostgreSQL', 'ADO.NET'],
-    github: '', // TODO: add the repository URL
-    live: '', // TODO: add the live demo URL
+      'An ASP.NET Core MVC application that streamlines OSINT file management. It processes PDF, Excel, CSV, image, text and JSON files, extracting file metadata and embedded user data, then stores and retrieves structured records in PostgreSQL through RESTful APIs.',
+    technologies: [
+      'ASP.NET Core MVC',
+      'C#',
+      'PostgreSQL',
+      'ADO.NET',
+      'REST APIs',
+      'Syncfusion',
+    ],
+    image: assetUrl('images/project-osint.svg'),
+    imageAlt:
+      'Abstract illustration of OSINT files flowing into a structured database',
+    confidential: true,
   },
   {
-    id: 'osint-download-automation',
-    name: 'OSINT Data Download Automation',
-    status: 'Completed',
+    id: 'sdr-decode',
+    name: 'SDR Decode',
+    subtitle: 'Signal data decoding',
+    category: 'Windows application',
     description:
-      'Automated OSINT data collection across multiple websites using Playwright and C#, with RESTful APIs to trigger and manage scraping workflows and PostgreSQL logging.',
-    image: '/images/project-osint-automation.svg',
-    imageAlt: 'OSINT Data Download Automation project preview',
+      'A Windows application built with C# and ASP.NET Core to decode SDR details and parse corresponding user data from files. Structured records are saved to PostgreSQL through ADO.NET and RESTful APIs, with a Syncfusion-based interface.',
     technologies: [
       'C#',
-      'Playwright',
       'ASP.NET Core',
       'PostgreSQL',
       'ADO.NET',
+      'REST APIs',
+      'Syncfusion',
     ],
-    github: '', // TODO: add the repository URL
-    live: '', // TODO: add the live demo URL
+    image: assetUrl('images/project-sdr.svg'),
+    imageAlt:
+      'Abstract spectrum and waveform illustration for the SDR Decode application',
+    confidential: true,
   },
 ]

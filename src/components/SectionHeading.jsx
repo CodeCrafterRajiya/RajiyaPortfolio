@@ -2,15 +2,19 @@ export default function SectionHeading({
   eyebrow,
   title,
   description,
-  align = 'center',
+  id,
+  align = 'left',
+  className = '',
 }) {
   return (
     <div
-      className={`section-heading section-heading--${align}`}
+      className={`section-heading ${
+        align === 'center' ? 'section-heading--center' : ''
+      } ${className}`.trim()}
       data-reveal
     >
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2>{title}</h2>
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}
     </div>
   )

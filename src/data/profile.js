@@ -1,67 +1,98 @@
+import { assetUrl } from './assets.js'
+
+// Replace these files in public/ and update the names below if you rename them.
+// If you replace a file without renaming it, bump assetVersion so browsers
+// fetch the new copy instead of a cached one.
+const assetVersion = '3'
+const resumeFile = 'Rajiya-Bano-Resume.pdf'
+const photoFile = 'profile.jpg'
+
 export const profile = {
-  name: 'Arati Singh',
-  initials: 'AS',
+  name: 'Rajiya Bano',
+  initials: 'RB',
   title: '.NET Developer',
-  experienceLabel: '2.8 years experience',
-  headline: 'Building Modern Web Applications with React & .NET',
-  heroIntro:
-    'Full-Stack Software Developer with 2.8 years of experience building scalable web applications using C#, ASP.NET Core, ASP.NET MVC, and React.js.',
+  experienceLabel: '3 years of experience',
   availability: 'Open to .NET and full-stack opportunities',
   location: 'Lucknow, Uttar Pradesh, India',
-  email: 'artiisingh321302@gmail.com',
-  phone: '+91 95191 64185',
+  shortLocation: 'Lucknow, India',
+  email: 'rajiyabano834@gmail.com',
+  phone: '+91 73071 01211',
+  phoneHref: '+917307101211',
   socials: {
-    github: 'https://github.com/', // TODO: link to your GitHub profile
-    linkedin: 'https://www.linkedin.com/', // TODO: link to your LinkedIn profile
+    github: 'https://github.com/CodeCrafterRajiya',
+    linkedin: 'https://www.linkedin.com/in/rajiya-bano-76ba213a5',
   },
-  resumeUrl: '/resume.pdf',
-  about: {
-    intro:
-      'Full-Stack Software Developer with 2.8 years of experience building scalable web applications using C#, ASP.NET Core, ASP.NET MVC, and React.js. I have a proven track record in developing RESTful APIs, managing SQL and PostgreSQL databases, and implementing automated testing with Selenium and Playwright.',
-    body: [
-      'At Fact Finding Tech Pvt. Ltd., I work as a Junior Developer on media intelligence products. I have contributed to the Intstack web and WPF platforms, including deepfake detection, visual matching, and visual analysis modules built with ASP.NET Core, PostgreSQL, ADO.NET, and Syncfusion.',
-      'I also build RESTful APIs and automated browser workflows with Selenium and Playwright, and I use SQL Server and PostgreSQL for data storage and reporting. I care about reliable APIs, clean data models, and automated testing that protects software quality.',
-    ],
-    goals: [
-      'Grow into a dependable full-stack .NET engineer who can own features end to end.',
-      'Deepen my expertise in scalable APIs, data modelling, and application security.',
-      'Keep improving automated testing and delivery practices across web and desktop applications.',
-    ],
-  },
+  resumeUrl: assetUrl(`${resumeFile}?v=${assetVersion}`),
+  resumeFileName: 'Rajiya-Bano-Resume.pdf',
+  photo: assetUrl(`${photoFile}?v=${assetVersion}`),
+  heroIntro:
+    'Software Developer with 3 years of experience in C#, ASP.NET Core and ASP.NET MVC. I build RESTful APIs, work with SQL and PostgreSQL databases, and create responsive front-end experiences with React JS.',
+  stats: [
+    { value: '3', label: 'Years of experience' },
+    { value: '4', label: 'Enterprise projects' },
+    { value: '2026', label: 'B.Tech CSE' },
+  ],
   quickFacts: [
-    { label: 'Experience', value: '2.8 years' },
+    { label: 'Experience', value: '3 years' },
     { label: 'Education', value: 'B.Tech CSE, 2026' },
     { label: 'Location', value: 'Lucknow, India' },
-    { label: 'Focus', value: 'Full-Stack .NET' },
+    { label: 'Focus', value: '.NET + React' },
   ],
+  about: {
+    intro:
+      'I am a .NET developer based in Lucknow with 3 years of experience building enterprise software at Fact Finding Tech Pvt. Ltd.',
+    body: [
+      'My work spans ASP.NET Core MVC web applications, WPF desktop tools, and the APIs and data layers behind them. I have built platforms that ingest and process CDR, IPDR and ISD records, manage OSINT files in many formats, and decode SDR data — turning complex inputs into structured, searchable records.',
+      'I work mostly with C#, ASP.NET Core, ADO.NET, PostgreSQL and Syncfusion, and I am comfortable on the front end with HTML, CSS, JavaScript, AJAX and React JS. I care about clean data flow, reliable APIs, and interfaces that make complex information easier to work with.',
+    ],
+    focus: [
+      {
+        icon: 'web',
+        title: 'Web applications',
+        text: 'ASP.NET Core MVC applications with RESTful APIs and PostgreSQL behind them.',
+      },
+      {
+        icon: 'desktop',
+        title: 'Desktop tools',
+        text: 'WPF applications that automate file parsing, analysis and data entry.',
+      },
+      {
+        icon: 'data',
+        title: 'APIs & data',
+        text: 'ADO.NET data access, SQL Server and PostgreSQL, and integrations that hold up.',
+      },
+    ],
+  },
 }
 
 export const experience = [
   {
     id: 'fact-finding-tech',
-    badge: 'Professional Experience',
     role: 'Junior Developer',
     company: 'Fact Finding Tech Pvt. Ltd.',
-    duration: 'Feb 2024 – Present',
-    location: 'Lucknow, UP',
+    companyMark: 'FF',
+    duration: 'Jan 2024 – Nov 2026',
+    location: 'Lucknow, Uttar Pradesh',
     summary:
-      'Building scalable web and desktop applications with C#, ASP.NET Core, ASP.NET MVC, React.js, PostgreSQL, and SQL Server across media intelligence and automation projects.',
+      'Building enterprise web and desktop applications across telecom data processing, OSINT file management and SDR decoding.',
     highlights: [
-      'Developed Intstack web modules for deepfake detection, visual matching, and visual analysis using ASP.NET Core MVC, PostgreSQL, ADO.NET, and Syncfusion.',
-      'Built the Intstack WPF desktop application with C#, WPF, PostgreSQL, and Syncfusion for responsive media analysis workflows.',
-      'Automated FIR and OSINT data-download workflows with Selenium, Playwright, and C#, then built RESTful APIs and logged metadata in PostgreSQL.',
-      'Implemented automated testing with Selenium and Playwright to support consistent software quality.',
+      'Developed Intstack, an ASP.NET Core MVC web application that ingests and processes telecom CDR, IPDR and ISD records, extracting key metrics and saving structured details to PostgreSQL through RESTful APIs and ADO.NET.',
+      'Built the Intstack WPF desktop application in C#, automating file reading and parsing workflows with a Syncfusion-powered UI.',
+      'Designed OSINT file-management workflows for PDF, Excel, CSV, image, text and JSON files, extracting file metadata and embedded user data into structured records.',
+      'Developed SDR Decode to parse SDR details and user data from files and store structured records in PostgreSQL.',
+      'Implemented RESTful APIs and ADO.NET data access, and built responsive interfaces with HTML, CSS, JavaScript, AJAX and Syncfusion.',
     ],
     technologies: [
       'C#',
-      'ASP.NET Core',
-      'ASP.NET MVC',
-      'React.js',
-      'PostgreSQL',
-      'SQL Server',
+      'ASP.NET Core MVC',
       'WPF',
-      'Selenium',
-      'Playwright',
+      'XAML',
+      'ADO.NET',
+      'REST APIs',
+      'PostgreSQL',
+      'Syncfusion',
+      'JavaScript',
+      'AJAX',
     ],
   },
 ]
@@ -69,44 +100,35 @@ export const experience = [
 export const education = [
   {
     id: 'btech-cse',
-    badge: 'B.Tech · 2026',
-    degree: 'B.Tech in Computer Science and Engineering',
+    year: '2026',
+    icon: 'degree',
+    degree: 'B.Tech in Computer Science',
     institution: 'Dr. A.P.J. Abdul Kalam Technical University',
-    duration: 'Passing year 2026',
-    score: '',
     location: 'Lucknow, Uttar Pradesh',
-    description:
-      'Computer science foundations with a focus on programming, web development, and databases.',
+    featured: true,
   },
   {
     id: 'diploma-it',
-    badge: 'Diploma · 2023',
+    year: '2023',
+    icon: 'diploma',
     degree: 'Diploma in Information Technology',
     institution: 'Board of Technical Education, Lucknow',
-    duration: 'Passing year 2023',
-    score: '',
     location: 'Lucknow, Uttar Pradesh',
-    description:
-      'Information technology foundations covering programming, systems, and practical computing.',
   },
   {
     id: 'class-12',
-    badge: 'Class 12 · 2020',
+    year: '2020',
+    icon: 'school',
     degree: 'Class 12',
     institution: 'UP Board',
-    duration: 'Passing year 2020',
-    score: '',
     location: 'Uttar Pradesh',
-    description: 'Completed senior secondary education under the UP Board.',
   },
   {
     id: 'class-10',
-    badge: 'Class 10 · 2018',
+    year: '2018',
+    icon: 'school',
     degree: 'Class 10',
     institution: 'UP Board',
-    duration: 'Passing year 2018',
-    score: '',
     location: 'Uttar Pradesh',
-    description: 'Completed secondary education under the UP Board.',
   },
 ]

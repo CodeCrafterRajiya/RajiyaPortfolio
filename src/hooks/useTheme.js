@@ -1,19 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 function getInitialTheme() {
-  if (typeof document !== 'undefined') {
-    const current = document.documentElement.getAttribute('data-theme')
-    if (current === 'light' || current === 'dark') return current
-  }
-
-  try {
-    const stored = window.localStorage.getItem('theme')
-    if (stored === 'light' || stored === 'dark') return stored
-  } catch (error) {
-    /* localStorage can be unavailable in private browsing contexts */
-  }
-
-  return 'dark'
+  if (typeof document === 'undefined') return 'dark'
+  return document.documentElement.getAttribute('data-theme') === 'light'
+    ? 'light'
+    : 'dark'
 }
 
 export default function useTheme() {
@@ -25,18 +16,18 @@ export default function useTheme() {
     try {
       window.localStorage.setItem('theme', theme)
     } catch (error) {
-      /* theme still works without persistence */
+      /* storage can be unavailable in private mode */
     }
 
-    const themeColor = document.querySelector('meta[name="theme-color"]')
-    if (themeColor) {
-      themeColor.setAttribute('content', theme === 'dark' ? '#070b17' : '#f7f8fd')
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#060a16')
     }
   }, [theme])
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
-  }
+  }, [])
 
   return { theme, toggleTheme }
 }

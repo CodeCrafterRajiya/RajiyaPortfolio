@@ -1,76 +1,94 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
-import Button from '../components/Button.jsx'
+import { AppWindow, Database, Globe2 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
-import SocialLinks from '../components/SocialLinks.jsx'
+import { learning } from '../data/learning.js'
 import { profile } from '../data/profile.js'
+
+const FOCUS_ICONS = {
+  web: Globe2,
+  desktop: AppWindow,
+  data: Database,
+}
 
 export default function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section" aria-labelledby="about-title">
       <div className="container">
-        <SectionHeading
-          eyebrow="About Me"
-          title="A developer focused on the full stack"
-          description="A quick look at my background, the products I work on, and the kind of engineer I strive to be."
-        />
-
         <div className="about-grid">
-          <div className="about-text" data-reveal>
-            <p>{profile.about.intro}</p>
-            {profile.about.body.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+          <div className="about-copy">
+            <SectionHeading
+              eyebrow="About"
+              id="about-title"
+              title="Turning complex data into software that feels simple."
+              description="A little context on how I work and what I build."
+            />
+
+            <p
+              className="about-lead"
+              data-reveal
+              style={{ '--reveal-delay': '60ms' }}
+            >
+              {profile.about.intro}
+            </p>
+
+            {profile.about.body.map((paragraph, index) => (
+              <p
+                key={paragraph.slice(0, 40)}
+                data-reveal
+                style={{ '--reveal-delay': `${100 + index * 40}ms` }}
+              >
+                {paragraph}
+              </p>
             ))}
 
-            <h3 className="about-subtitle">What I&apos;m working toward</h3>
-            <ul className="goal-list">
-              {profile.about.goals.map((goal) => (
-                <li key={goal}>
-                  <CheckCircle2
-                    size={18}
-                    className="goal-icon"
-                    aria-hidden="true"
-                  />
-                  <span>{goal}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="about-focus">
+              {profile.about.focus.map((item, index) => {
+                const Icon = FOCUS_ICONS[item.icon] || Globe2
 
-            <Button
-              href="#contact"
-              variant="secondary"
-              icon={<ArrowRight size={16} />}
-            >
-              Let&apos;s connect
-            </Button>
+                return (
+                  <article
+                    className="focus-card"
+                    key={item.title}
+                    data-reveal
+                    style={{ '--reveal-delay': `${index * 80}ms` }}
+                  >
+                    <span className="focus-icon" aria-hidden="true">
+                      <Icon size={19} />
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </article>
+                )
+              })}
+            </div>
           </div>
 
-          <aside
-            className="about-card"
-            data-reveal
-            style={{ '--reveal-delay': '120ms' }}
-          >
-            <div className="about-card-head">
-              <span className="about-avatar" aria-hidden="true">
-                {profile.initials}
-              </span>
-              <div>
-                <h3>{profile.name}</h3>
-                <p>{profile.title}</p>
-              </div>
+          <aside className="about-aside">
+            <div
+              className="quick-facts"
+              data-reveal
+              style={{ '--reveal-delay': '120ms' }}
+            >
+              <h3>Quick facts</h3>
+              <dl>
+                {profile.quickFacts.map((fact) => (
+                  <div className="quick-fact" key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            <dl className="facts-list">
-              {profile.quickFacts.map((fact) => (
-                <div className="fact-row" key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="about-card-footer">
-              <p>Find me online</p>
-              <SocialLinks />
+            <div
+              className="currently-card"
+              data-reveal
+              style={{ '--reveal-delay': '180ms' }}
+            >
+              <span className="currently-label">
+                <span className="pulse-dot" aria-hidden="true" />
+                Currently
+              </span>
+              <p>{learning.summary}</p>
             </div>
           </aside>
         </div>

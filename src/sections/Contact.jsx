@@ -1,305 +1,180 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
-  AlertCircle,
-  CheckCircle2,
-  Info,
+  ArrowUpRight,
+  Check,
+  Copy,
   Mail,
+  MapPin,
   Phone,
-  Send,
 } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons.jsx'
-import Button from '../components/Button.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
+import SocialLinks from '../components/SocialLinks.jsx'
 import { profile } from '../data/profile.js'
 
-const INITIAL_FORM = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-}
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const CONTACT_LINKS = [
-  {
-    key: 'email',
-    label: 'Email',
-    value: profile.email,
-    href: `mailto:${profile.email}`,
-    Icon: Mail,
-    external: false,
-  },
-  {
-    key: 'phone',
-    label: 'Phone',
-    value: profile.phone,
-    href: `tel:${profile.phone.replace(/\s+/g, '')}`,
-    Icon: Phone,
-    external: false,
-  },
-  {
-    key: 'linkedin',
-    label: 'LinkedIn',
-    value: 'Connect on LinkedIn',
-    href: profile.socials.linkedin,
-    Icon: LinkedinIcon,
-    external: true,
-  },
-  {
-    key: 'github',
-    label: 'GitHub',
-    value: 'Explore my repositories',
-    href: profile.socials.github,
-    Icon: GithubIcon,
-    external: true,
-  },
-]
-
-function validateForm(values) {
-  const errors = {}
-
-  if (values.name.trim().length < 2) {
-    errors.name = 'Please enter your name (at least 2 characters).'
-  }
-
-  if (!values.email.trim()) {
-    errors.email = 'Please enter your email address.'
-  } else if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address.'
-  }
-
-  if (values.subject.length > 120) {
-    errors.subject = 'Please keep the subject under 120 characters.'
-  }
-
-  if (!values.message.trim()) {
-    errors.message = 'Please enter a message.'
-  } else if (values.message.trim().length < 10) {
-    errors.message = 'Please write at least 10 characters.'
-  } else if (values.message.length > 1000) {
-    errors.message = 'Please keep your message under 1000 characters.'
-  }
-
-  return errors
-}
-
-function FormField({ id, label, optional = false, error, children }) {
-  return (
-    <div className={`form-field ${error ? 'has-error' : ''}`}>
-      <label htmlFor={id}>
-        {label}
-        {optional && <span className="optional">Optional</span>}
-      </label>
-      {children}
-      {error && (
-        <p className="form-error" id={`${id}-error`}>
-          <AlertCircle size={14} aria-hidden="true" />
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
-
 export default function Contact() {
-  const [form, setForm] = useState(INITIAL_FORM)
-  const [errors, setErrors] = useState({})
-  const [submitted, setSubmitted] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const timeoutRef = useRef(0)
 
-  const handleChange = (event) => {
-    const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
-    setSubmitted(false)
+  useEffect(() => {
+    return () => window.clearTimeout(timeoutRef.current)
+  }, [])
 
-    if (errors[name]) {
-      setErrors((current) => {
-        const next = { ...current }
-        delete next[name]
-        return next
-      })
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email)
+      } else {
+        const textarea = document.createElement('textarea')
+        textarea.value = profile.email
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        document.execCommand('copy')
+        document.body.removeChild(textarea)
+      }
+
+      setCopied(true)
+      window.clearTimeout(timeoutRef.current)
+      timeoutRef.current = window.setTimeout(() => setCopied(false), 2000)
+    } catch (error) {
+      setCopied(false)
     }
-  }
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    const nextErrors = validateForm(form)
-    setErrors(nextErrors)
-
-    if (Object.keys(nextErrors).length > 0) {
-      setSubmitted(false)
-      const firstError = Object.keys(nextErrors)[0]
-      document.getElementById(firstError)?.focus()
-      return
-    }
-
-    setSubmitted(true)
-    setForm(INITIAL_FORM)
   }
 
   return (
-    <section id="contact" className="section">
+    <section
+      id="contact"
+      className="section section--tint"
+      aria-labelledby="contact-title"
+    >
       <div className="container">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Let's build something together"
-          description="Open to conversations about .NET, full-stack development, and new opportunities."
-        />
-
         <div className="contact-grid">
-          <div className="contact-info" data-reveal>
-            <h3>Get in touch</h3>
-            <p className="contact-intro">
-              The fastest way to reach me is by email. You can also find me on
-              LinkedIn and GitHub.
-            </p>
+          <div className="contact-copy">
+            <SectionHeading
+              eyebrow="Contact"
+              id="contact-title"
+              title="Let's build something together"
+              description="I'm open to .NET and full-stack opportunities. The fastest way to reach me is email — I'll get back to you as soon as I can."
+            />
 
-            <ul className="contact-list">
-              {CONTACT_LINKS.map(
-                ({ key, label, value, href, Icon, external }) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      {...(external
-                        ? {
-                            target: '_blank',
-                            rel: 'noopener noreferrer',
-                          }
-                        : {})}
-                    >
-                      <span className="contact-icon" aria-hidden="true">
-                        <Icon size={18} />
-                      </span>
-                      <span className="contact-list-text">
-                        <span className="contact-list-label">{label}</span>
-                        <span className="contact-list-value">{value}</span>
-                      </span>
-                    </a>
-                  </li>
-                ),
-              )}
-            </ul>
-
-            <div className="availability-card">
+            <div
+              className="availability-card"
+              data-reveal
+              style={{ '--reveal-delay': '80ms' }}
+            >
               <span className="pulse-dot" aria-hidden="true" />
               <div>
                 <strong>{profile.availability}</strong>
-                <p>
-                  Based in {profile.location}. Happy to connect with teams
-                  across time zones.
-                </p>
+                <p>Based in Lucknow, India · Open to remote and on-site roles.</p>
               </div>
+            </div>
+
+            <div
+              className="contact-socials"
+              data-reveal
+              style={{ '--reveal-delay': '140ms' }}
+            >
+              <span>Find me on</span>
+              <SocialLinks size={19} />
             </div>
           </div>
 
-          <form
-            className="contact-form"
-            onSubmit={handleSubmit}
-            noValidate
-            data-reveal
-            style={{ '--reveal-delay': '120ms' }}
-          >
-            <div className="form-row">
-              <FormField id="name" label="Name" error={errors.name}>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  autoComplete="name"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={
-                    errors.name ? 'name-error' : undefined
-                  }
-                />
-              </FormField>
-
-              <FormField id="email" label="Email" error={errors.email}>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={
-                    errors.email ? 'email-error' : undefined
-                  }
-                />
-              </FormField>
-            </div>
-
-            <FormField
-              id="subject"
-              label="Subject"
-              optional
-              error={errors.subject}
+          <div className="contact-cards">
+            <div
+              className="contact-card contact-card--wide"
+              data-reveal
+              style={{ '--reveal-delay': '80ms' }}
             >
-              <input
-                id="subject"
-                name="subject"
-                type="text"
-                value={form.subject}
-                onChange={handleChange}
-                placeholder="What would you like to talk about?"
-                maxLength={120}
-                aria-invalid={Boolean(errors.subject)}
-                aria-describedby={
-                  errors.subject ? 'subject-error' : undefined
-                }
-              />
-            </FormField>
-
-            <FormField
-              id="message"
-              label="Message"
-              error={errors.message}
-            >
-              <textarea
-                id="message"
-                name="message"
-                rows={5}
-                value={form.message}
-                onChange={handleChange}
-                placeholder="Tell me a little about the role, project, or idea."
-                maxLength={1000}
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={
-                  errors.message ? 'message-error' : undefined
-                }
-              />
-            </FormField>
-
-            <div className="form-footer">
-              <p className="form-note">
-                <Info size={14} aria-hidden="true" />
-                <span>
-                  This is a frontend-only form. Validation runs in the
-                  browser; add a backend or form service (such as Formspree)
-                  to receive messages.
-                </span>
-              </p>
-              <Button type="submit" icon={<Send size={16} />}>
-                Send Message
-              </Button>
-            </div>
-
-            {submitted && (
-              <div className="form-status" role="status">
-                <CheckCircle2 size={18} aria-hidden="true" />
-                <p>
-                  <strong>Your message passed validation.</strong> It was not
-                  delivered because this portfolio is frontend-only. Connect
-                  a form service or email me directly at{' '}
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-                </p>
+              <span className="contact-icon" aria-hidden="true">
+                <Mail size={19} />
+              </span>
+              <div className="contact-details">
+                <span>Email</span>
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </div>
-            )}
-          </form>
+              <button
+                type="button"
+                className="copy-button"
+                onClick={copyEmail}
+                aria-label={
+                  copied ? 'Email address copied' : 'Copy email address'
+                }
+              >
+                {copied ? (
+                  <Check size={14} aria-hidden="true" />
+                ) : (
+                  <Copy size={14} aria-hidden="true" />
+                )}
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+
+            <a
+              className="contact-card"
+              href={`tel:${profile.phoneHref}`}
+              data-reveal
+              style={{ '--reveal-delay': '120ms' }}
+            >
+              <span className="contact-icon" aria-hidden="true">
+                <Phone size={19} />
+              </span>
+              <div className="contact-details">
+                <span>Phone</span>
+                <strong>{profile.phone}</strong>
+              </div>
+            </a>
+
+            <div
+              className="contact-card"
+              data-reveal
+              style={{ '--reveal-delay': '160ms' }}
+            >
+              <span className="contact-icon" aria-hidden="true">
+                <MapPin size={19} />
+              </span>
+              <div className="contact-details">
+                <span>Location</span>
+                <strong>{profile.shortLocation}</strong>
+              </div>
+            </div>
+
+            <div
+              className="contact-card contact-card--wide contact-card--socials"
+              data-reveal
+              style={{ '--reveal-delay': '200ms' }}
+            >
+              <span className="contact-icon" aria-hidden="true">
+                <LinkedinIcon size={19} />
+              </span>
+              <div className="contact-details">
+                <span>Connect</span>
+                <strong>LinkedIn &amp; GitHub</strong>
+              </div>
+              <div className="contact-social-actions">
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-mini-link"
+                >
+                  LinkedIn
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-mini-link"
+                >
+                  <GithubIcon size={14} />
+                  GitHub
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

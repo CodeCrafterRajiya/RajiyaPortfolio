@@ -1,43 +1,35 @@
 export default function Button({
-  children,
   href,
+  children,
   variant = 'primary',
   size = 'md',
-  icon = null,
+  icon,
   className = '',
+  type = 'button',
   ...props
 }) {
-  const classes = ['btn', `btn--${variant}`, `btn--${size}`, className]
-    .filter(Boolean)
-    .join(' ')
-
+  const classes = `btn btn--${variant} btn--${size} ${className}`.trim()
   const content = (
     <>
+      {children}
       {icon && (
         <span className="btn-icon" aria-hidden="true">
           {icon}
         </span>
       )}
-      <span>{children}</span>
     </>
   )
 
   if (href) {
-    const isExternal = /^https?:/i.test(href)
     return (
-      <a
-        className={classes}
-        href={href}
-        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        {...props}
-      >
+      <a className={classes} href={href} {...props}>
         {content}
       </a>
     )
   }
 
   return (
-    <button type="button" className={classes} {...props}>
+    <button type={type} className={classes} {...props}>
       {content}
     </button>
   )

@@ -1,69 +1,42 @@
 import {
   AppWindow,
-  Atom,
-  Bot,
-  Boxes,
-  Braces,
   Code2,
-  Coffee,
   Database,
-  FileCode2,
-  GitBranch,
-  Hash,
   Layers,
-  LockKeyhole,
-  Monitor,
-  Network,
-  Palette,
-  Send,
+  LayoutTemplate,
   Server,
-  Table2,
-  Terminal,
-  TestTube2,
-  Workflow,
 } from 'lucide-react'
-import { GithubIcon } from './BrandIcons.jsx'
 
-const SKILL_ICONS = {
-  html: FileCode2,
-  css: Palette,
-  javascript: Braces,
-  react: Atom,
-  csharp: Hash,
-  python: Terminal,
-  java: Coffee,
-  dotnet: Server,
-  mvc: Layers,
-  api: Network,
-  efcore: Boxes,
-  wpf: Monitor,
-  xaml: AppWindow,
-  postgres: Database,
-  sqlserver: Database,
-  sql: Table2,
-  visualstudio: AppWindow,
-  vscode: Code2,
-  git: GitBranch,
-  github: GithubIcon,
-  postman: Send,
-  selenium: TestTube2,
-  playwright: Bot,
-  oop: Boxes,
-  mvcconcept: Layers,
-  crud: Table2,
-  auth: LockKeyhole,
-  integration: Workflow,
+const ICONS = {
+  code: Code2,
+  frontend: LayoutTemplate,
+  server: Server,
+  desktop: AppWindow,
+  tools: Database,
+  concepts: Layers,
 }
 
-export default function SkillCard({ skill }) {
-  const Icon = SKILL_ICONS[skill.icon] || Code2
+export default function SkillCard({ group, index = 0 }) {
+  const Icon = ICONS[group.icon] || Code2
 
   return (
-    <li className="skill-card">
+    <article
+      className="skill-card"
+      data-reveal
+      style={{ '--reveal-delay': `${index * 70}ms` }}
+    >
       <span className="skill-icon" aria-hidden="true">
-        <Icon size={17} />
+        <Icon size={22} />
       </span>
-      <span>{skill.name}</span>
-    </li>
+      <h3>{group.title}</h3>
+      <p>{group.description}</p>
+      <ul className="tag-list" aria-label={`${group.title} skills`}>
+        {group.skills.map((skill) => (
+          <li key={skill} className="tag">
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </article>
   )
 }

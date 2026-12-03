@@ -1,16 +1,9 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
+import { navItems } from '../data/navigation.js'
 import { profile } from '../data/profile.js'
 import SocialLinks from './SocialLinks.jsx'
 
-const FOOTER_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Resume', href: '#resume' },
-  { label: 'Contact', href: '#contact' },
-]
+const footerLinks = [{ id: 'home', label: 'Home' }, ...navItems]
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -22,35 +15,51 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-top">
+        <div className="footer-grid">
           <div className="footer-brand">
             <a
               className="brand"
               href="#home"
-              aria-label={`${profile.name} - back to top`}
+              aria-label={`${profile.name} — back to top`}
             >
               <span className="brand-mark" aria-hidden="true">
                 {profile.initials}
               </span>
               <span className="brand-name">{profile.name}</span>
             </a>
-            <p className="footer-text">
-              {profile.title} from {profile.location}, building modern web
-              applications with React and .NET.
+            <p>
+              {profile.title} building reliable web and desktop applications
+              with C# and React.
             </p>
             <SocialLinks />
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
-            <h2 className="footer-heading">Explore</h2>
+            <h3>Explore</h3>
             <ul>
-              {FOOTER_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
+              {footerLinks.map((link) => (
+                <li key={link.id}>
+                  <a href={`#${link.id}`}>{link.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
+
+          <div className="footer-contact">
+            <h3>Get in touch</h3>
+            <a href={`mailto:${profile.email}`}>
+              <Mail size={15} aria-hidden="true" />
+              {profile.email}
+            </a>
+            <a href={`tel:${profile.phoneHref}`}>
+              <Phone size={15} aria-hidden="true" />
+              {profile.phone}
+            </a>
+            <span>
+              <MapPin size={15} aria-hidden="true" />
+              {profile.shortLocation}
+            </span>
+          </div>
         </div>
 
         <div className="footer-bottom">

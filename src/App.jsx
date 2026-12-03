@@ -6,12 +6,13 @@ import Skills from './sections/Skills.jsx'
 import Projects from './sections/Projects.jsx'
 import Experience from './sections/Experience.jsx'
 import Education from './sections/Education.jsx'
-import Resume from './sections/Resume.jsx'
+import Learning from './sections/Learning.jsx'
+import ResumeCTA from './sections/ResumeCTA.jsx'
 import Contact from './sections/Contact.jsx'
 import useTheme from './hooks/useTheme.js'
 import useScrollReveal from './hooks/useScrollReveal.js'
 
-function App() {
+export default function App() {
   const { theme, toggleTheme } = useTheme()
 
   useScrollReveal()
@@ -21,7 +22,9 @@ function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
+
       <main id="main">
         <Hero />
         <About />
@@ -29,12 +32,12 @@ function App() {
         <Projects />
         <Experience />
         <Education />
-        <Resume />
+        <Learning />
+        <ResumeCTA />
         <Contact />
       </main>
+
       <Footer />
     </div>
   )
 }
-
-export default App

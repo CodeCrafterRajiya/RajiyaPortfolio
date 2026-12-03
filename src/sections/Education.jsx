@@ -1,61 +1,54 @@
-import {
-  BadgeCheck,
-  CalendarDays,
-  GraduationCap,
-  MapPin,
-} from 'lucide-react'
+import { BookOpen, GraduationCap, School } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { education } from '../data/profile.js'
 
+const EDUCATION_ICONS = {
+  degree: GraduationCap,
+  diploma: BookOpen,
+  school: School,
+}
+
 export default function Education() {
   return (
-    <section id="education" className="section">
+    <section
+      id="education"
+      className="section"
+      aria-labelledby="education-title"
+    >
       <div className="container">
         <SectionHeading
           eyebrow="Education"
-          title="Academic background"
-          description="B.Tech, diploma, and school education, with passing years exactly as listed on my resume."
+          id="education-title"
+          align="center"
+          title="The foundation behind the work"
+          description="A computer science background built through a diploma, a degree and a lot of practical work."
         />
 
         <div className="education-grid">
-          {education.map((item, index) => (
-            <article
-              className="education-card"
-              key={item.id}
-              data-reveal
-              style={{ '--reveal-delay': `${index * 100}ms` }}
-            >
-              <span className="education-icon" aria-hidden="true">
-                <GraduationCap size={28} />
-              </span>
+          {education.map((item, index) => {
+            const Icon = EDUCATION_ICONS[item.icon] || GraduationCap
 
-              <div className="education-body">
-                <span className="timeline-badge">{item.badge}</span>
+            return (
+              <article
+                className={`education-card ${
+                  item.featured ? 'education-card--featured' : ''
+                }`.trim()}
+                key={item.id}
+                data-reveal
+                style={{ '--reveal-delay': `${index * 70}ms` }}
+              >
+                <div className="education-top">
+                  <span className="education-icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <span className="education-year">{item.year}</span>
+                </div>
                 <h3>{item.degree}</h3>
                 <p className="education-institution">{item.institution}</p>
-                <p className="education-description">
-                  {item.description}
-                </p>
-
-                <ul className="education-meta">
-                  <li>
-                    <CalendarDays size={15} aria-hidden="true" />
-                    {item.duration}
-                  </li>
-                  {item.score && (
-                    <li>
-                      <BadgeCheck size={15} aria-hidden="true" />
-                      {item.score}
-                    </li>
-                  )}
-                  <li>
-                    <MapPin size={15} aria-hidden="true" />
-                    {item.location}
-                  </li>
-                </ul>
-              </div>
-            </article>
-          ))}
+                <p className="education-location">{item.location}</p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

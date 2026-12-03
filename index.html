@@ -3,32 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="%BASE_URL%favicon.svg"
+    />
+    <meta name="author" content="Rajiya Bano" />
     <meta
       name="description"
-      content="Portfolio of Arati Singh, a Full-Stack Software Developer building scalable web applications with C#, ASP.NET Core, and React.js."
+      content="Portfolio of Rajiya Bano, a .NET Developer with 3 years of experience building web and desktop applications with C#, ASP.NET Core, PostgreSQL and React."
     />
-    <meta name="theme-color" content="#070b17" />
-    <title>Arati Singh | .NET Developer</title>
+    <meta name="theme-color" content="#060a16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rajiya Bano | .NET Developer" />
+    <meta
+      property="og:description"
+      content=".NET Developer with 3 years of experience building reliable web and desktop applications with C#, ASP.NET Core, PostgreSQL and React."
+    />
+    <meta name="twitter:card" content="summary" />
+    <title>Rajiya Bano | .NET Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script>
       ;(function () {
         try {
           var stored = window.localStorage.getItem('theme')
-          var preferred = window.matchMedia('(prefers-color-scheme: light)').matches
-            ? 'light'
-            : 'dark'
-          document.documentElement.setAttribute(
-            'data-theme',
-            stored === 'light' || stored === 'dark' ? stored : preferred,
-          )
+          var theme =
+            stored === 'light' || stored === 'dark' ? stored : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
         } catch (error) {
-          /* keep the default dark theme */
+          document.documentElement.setAttribute('data-theme', 'dark')
         }
       })()
     </script>
